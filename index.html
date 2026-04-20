@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h1><i class="fas fa-check-double"></i> Mis Tareas</h1>
+        <p class="date" id="today-date"></p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-bubble" id="stat-total">0 total</div>
+        <div class="stat-bubble accent" id="stat-done">0 hechas</div>
+      </div>
+    </header>
+
+    <!-- INPUT -->
+    <div class="add-box">
+      <div class="input-row">
+        <input type="text" id="task-input" placeholder="Agregar nueva tarea..." maxlength="100" />
+        <button id="add-btn"><i class="fas fa-plus"></i> Agregar</button>
+      </div>
+      <div class="input-meta">
+        <select id="priority-sel">
+          <option value="normal">Prioridad normal</option>
+          <option value="alta">Alta prioridad</option>
+          <option value="baja">Baja prioridad</option>
+        </select>
+        <input type="date" id="due-date" />
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todas">Todas</button>
+      <button class="filter-btn" data-filter="pendientes">Pendientes</button>
+      <button class="filter-btn" data-filter="completadas">Completadas</button>
+      <button class="filter-btn danger" id="clear-done">Limpiar hechas</button>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span id="progress-text">0%</span>
+    </div>
+
+    <!-- LISTA -->
+    <ul class="task-list" id="task-list"></ul>
+
+    <!-- VACÍO -->
+    <div class="empty" id="empty">
+      <i class="fas fa-clipboard-list"></i>
+      <p>No hay tareas aquí</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
